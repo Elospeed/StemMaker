@@ -7,6 +7,24 @@ Die technischen Hintergründe (Fehler und wie sie gelöst wurden) stehen im [Ent
 
 ---
 
+## 2.6 – 13. Dezember 2026
+
+### Neu
+- **Qualitätsmodus:** Neues Modell «Qualität» (nur Turbo): Gesang mit Mel-Band-RoFormer, Drums, Bass und Other mit htdemucs_ft. Deutlich weniger Artefakte in den Spuren. Langsamer: mit Grafikkarte etwa 1,5 Minuten pro Song (gemessen auf einer RTX 5060 Ti), auf der CPU ein Vielfaches davon. Das Gesangsmodell (ca. 870 MB) wird beim ersten Mal heruntergeladen. StemCLI: `-m q`. Messwerte vorher/nachher: [Elospeed-Forum](https://elospeed.ch/forum/ankuendigungen/8-vorschau-stemmaker-2-6-kommt-zu-weihnachten---der-neue-qualitaetsmodus-in-zahlen)
+- **Info-Fenster:** Knopf «Forum» öffnet elospeed.ch/forum, dazu ein Link zu elospeed.ch (mehr Tools und Neuigkeiten).
+
+### Verbessert
+- **Stem-Datei direkt fertig geschrieben:** Die Stem-Metadaten kommen ohne Zwischenkopie, Löschen und Umbenennen in die Datei. Das vermeidet Fehlalarme von Virenscannern (Verhaltenserkennung).
+- **Dankdialog überarbeitet.**
+- **Statuszeile:** Fehlen mehrere Modelldateien, steht das in einer Zeile.
+- **Turbo-Vortest:** Fehlermeldungen in der eingestellten Sprache. Ein fehlgeschlagener Vortest steht in den Einstellungen und in der Statuszeile.
+- **Modellwechsel:** Die Download-Frage nennt Anzahl und Grösse der fehlenden Dateien. Steht die Engine auf Klassisch, sagt StemMaker zuerst, dass «Qualität» Turbo braucht, und bietet nur die Dateien für htdemucs_ft an. Ein Klick auf die rote Statuszeile lädt fehlende Dateien nach.
+- **Startfenster:** Knöpfe bei 150 und 200 % Windows-Skalierung mit Abstand zum Rand.
+- **Texte:** htdemucs_ft heisst jetzt «bessere Qualität» (das Beste ist der Qualitätsmodus), einheitlich «Umwandlung» und «Schliessen», Build-Datum im Info-Fenster in der Schreibweise der Sprache.
+
+### Geändert
+- **Lizenz:** StemMaker ist ab 2.6 Freeware (kostenlos, auch für DJ-Auftritte, unverändert weitergebbar; siehe `LICENSE`). Der Quelltext bis 2.5 bleibt unter der MIT-Lizenz.
+
 ## 2.5 – 21. November 2026
 
 ### Neu
