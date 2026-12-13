@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy – StemMaker</title>
+<meta name="description" content="Privacy policy for StemMaker: offline, no account, no telemetry. What is stored locally and which servers are contacted.">
+<meta name="theme-color" content="#121315">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="alternate" hreflang="de" href="https://elospeed.github.io/StemMaker/de/datenschutz.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/icon-192.png" alt="" width="30" height="30">Elospeed StemMaker</a>
+    <nav>
+      <a class="lang" href="de/datenschutz.html" hreflang="de" lang="de">Deutsch</a>
+    </nav>
+  </div>
+  <div class="stripes"><i></i><i></i><i></i><i></i></div>
+</header>
+
+<main>
+<section class="privacy">
+  <div class="wrap">
+    <h1>Privacy policy for StemMaker</h1>
+    <p class="lead">Short version: StemMaker works offline on your PC. It has no account, no telemetry and no server of its own. Your music never leaves your computer.</p>
+    <p class="klein">Valid for StemMaker 2.5 and later, including the add-ons StemPlayer, StemTagger and StemPacker. Last updated: 13 December 2026.</p>
+
+    <h2>What StemMaker stores on your PC</h2>
+    <p>Everything stays in the StemMaker folder (next to StemMaker.exe). Only if that folder is read-only, StemMaker uses %APPDATA%\StemMaker instead.</p>
+    <ul>
+      <li><strong>Settings</strong> (StemMaker.ini and one .ini per add-on): your choices, window sizes, the output folder and whether the update check is on.</li>
+      <li><strong>Queue</strong> (StemMaker_queue.txt): the paths of the files you added, so a run can continue after a crash or power cut.</li>
+      <li><strong>Logs</strong> (folder logs): one text file per program start with the steps, file paths and errors. Only the last 20 are kept. A log also notes the processor, RAM, graphics card and Windows version, so speed and errors can be understood.</li>
+      <li><strong>Statistics</strong> (logs\statistik.csv): one line per converted file with model, duration, file size and time needed. It is for you, to see how fast your PC is.</li>
+      <li><strong>Graphics card test</strong> (%LOCALAPPDATA%\StemOnnx): whether the Turbo engine may use your graphics card.</li>
+      <li><strong>Downloads</strong> (folders tools and models): ffmpeg and the separation models.</li>
+    </ul>
+    <p>None of this is sent anywhere by StemMaker.</p>
+
+    <h2>Network access</h2>
+    <ul>
+      <li><strong>Update check:</strong> at start StemMaker reads one small file, update.json, from raw.githubusercontent.com (GitHub). You can turn this off in the update window, under More settings, or with AutoCheck=0 in StemMaker.ini.</li>
+      <li><strong>First start and model choice:</strong> ffmpeg is downloaded from the StemMaker release page on github.com, the separation models from huggingface.co. Each file is checked with its SHA-256 checksum.</li>
+      <li><strong>Updates:</strong> only when you click “Update now”, the new version is downloaded from github.com and checked the same way.</li>
+    </ul>
+    <p>For these requests GitHub and Hugging Face see the usual connection data (your IP address and the program name “StemMaker/version”), as with any download. Their own privacy policies apply: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://huggingface.co/privacy">Hugging Face</a>. StemMaker sends no audio, no file names and no device data.</p>
+    <p>Buttons for help, Ko-fi, GitHub or the error report only open your web browser or mail program when you click them.</p>
+
+    <h2>Telemetry and third parties</h2>
+    <p>StemMaker has no telemetry, no analytics, no ads and no tracking. There are no other processors of your data.</p>
+
+    <h2>Error reports</h2>
+    <p>Nothing is sent automatically. If you choose “Send error report”, StemMaker shows the whole report first. Your Windows user name and profile folder are replaced with placeholders. You then send it yourself, by e-mail to elospeed.dev@gmail.com or as a public GitHub issue. A report sent by e-mail is only used to fix the problem and is deleted once it is solved.</p>
+
+    <h2>Keeping and deleting data</h2>
+    <ul>
+      <li>Logs: the newest 20 are kept, older ones are deleted automatically.</li>
+      <li>Settings, queue and statistics stay until you delete them.</li>
+      <li>Installed version: when you uninstall by hand, the uninstaller asks whether settings, logs, models and ffmpeg should be removed too.</li>
+      <li>Portable version: delete the StemMaker folder (and %LOCALAPPDATA%\StemOnnx if it exists).</li>
+      <li>Linux AppImage: the data is in ~/.local/share/StemMaker-Wine.</li>
+    </ul>
+
+    <h2>This website</h2>
+    <p>Visits to the StemMaker pages are counted anonymously with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>: no cookies, no personal data, no tracking across sites. The pages are hosted by GitHub Pages.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy: elospeed.dev@gmail.com</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© Elospeed · StemMaker is open source under the <a href="https://github.com/Elospeed/StemMaker/blob/main/LICENSE">MIT licence</a> · <a href="https://elospeed.github.io/">More tools by Elospeed</a> · <a href="https://www.youtube.com/@elospeed">YouTube</a></div>
+    <div>Built with <a href="https://onnxruntime.ai">ONNX Runtime</a>, <a href="https://github.com/sevagh/demucs.cpp">demucs.cpp</a>, <a href="https://github.com/facebookresearch/demucs">Demucs</a> and <a href="https://ffmpeg.org">ffmpeg</a> · <a href="https://github.com/Elospeed/StemMaker/blob/main/THIRD-PARTY-NOTICES.md">Third-party notices</a></div>
+    <div>Traktor is a trademark of Native Instruments. StemMaker is not affiliated with Native Instruments.</div>
+    <div>Privacy: visits are counted anonymously with <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> (no cookies, no personal data, no tracking across sites).</div>
+  </div>
+</footer>
+
+<script data-goatcounter="https://elospeed.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

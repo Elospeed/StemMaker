@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz – StemMaker</title>
+<meta name="description" content="Datenschutz bei StemMaker: offline, kein Konto, keine Telemetrie. Was lokal gespeichert wird und welche Server StemMaker abruft.">
+<meta name="theme-color" content="#121315">
+<link rel="icon" type="image/png" href="../img/icon-192.png">
+<link rel="alternate" hreflang="en" href="https://elospeed.github.io/StemMaker/privacy.html">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../img/icon-192.png" alt="" width="30" height="30">Elospeed StemMaker</a>
+    <nav>
+      <a class="lang" href="../privacy.html" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+  <div class="stripes"><i></i><i></i><i></i><i></i></div>
+</header>
+
+<main>
+<section class="privacy">
+  <div class="wrap">
+    <h1>Datenschutz bei StemMaker</h1>
+    <p class="lead">Kurz gesagt: StemMaker arbeitet offline auf deinem PC. Es gibt kein Konto, keine Telemetrie und keinen eigenen Server. Deine Musik verlässt deinen Computer nie.</p>
+    <p class="klein">Gilt für StemMaker ab 2.5, samt den AddOns StemPlayer, StemTagger und StemPacker. Stand: 13. Dezember 2026.</p>
+
+    <h2>Was StemMaker auf deinem PC speichert</h2>
+    <p>Alles bleibt im StemMaker-Ordner (neben StemMaker.exe). Nur wenn dieser Ordner schreibgeschützt ist, nimmt StemMaker stattdessen %APPDATA%\StemMaker.</p>
+    <ul>
+      <li><strong>Einstellungen</strong> (StemMaker.ini und je eine .ini pro AddOn): deine Auswahl, Fenstergrössen, den Ausgabeordner und ob die Update-Suche an ist.</li>
+      <li><strong>Liste</strong> (StemMaker_queue.txt): die Pfade der hinzugefügten Dateien, damit ein Lauf nach einem Absturz oder Stromausfall weitergeht.</li>
+      <li><strong>Logs</strong> (Ordner logs): pro Programmstart eine Textdatei mit den Schritten, Dateipfaden und Fehlern. Es bleiben nur die letzten 20. Ein Log nennt auch Prozessor, Arbeitsspeicher, Grafikkarte und Windows-Version, damit sich Tempo und Fehler nachvollziehen lassen.</li>
+      <li><strong>Statistik</strong> (logs\statistik.csv): pro umgewandelter Datei eine Zeile mit Modell, Länge, Dateigrösse und benötigter Zeit. Sie ist für dich, damit du siehst, wie schnell dein PC ist.</li>
+      <li><strong>Grafikkarten-Test</strong> (%LOCALAPPDATA%\StemOnnx): ob die Turbo-Engine deine Grafikkarte nutzen darf.</li>
+      <li><strong>Downloads</strong> (Ordner tools und models): ffmpeg und die Trenn-Modelle.</li>
+    </ul>
+    <p>Nichts davon schickt StemMaker irgendwohin.</p>
+
+    <h2>Zugriffe aufs Internet</h2>
+    <ul>
+      <li><strong>Update-Suche:</strong> Beim Start liest StemMaker eine kleine Datei, update.json, von raw.githubusercontent.com (GitHub). Abschalten kannst du das im Update-Fenster, unter «Weitere Einstellungen» oder mit AutoCheck=0 in StemMaker.ini.</li>
+      <li><strong>Erster Start und Modellwahl:</strong> ffmpeg kommt von der StemMaker-Release-Seite auf github.com, die Trenn-Modelle von huggingface.co. Jede Datei wird mit ihrer SHA-256-Prüfsumme kontrolliert.</li>
+      <li><strong>Updates:</strong> Nur wenn du auf «Jetzt aktualisieren» klickst, wird die neue Version von github.com geladen und genauso geprüft.</li>
+    </ul>
+    <p>Bei diesen Abrufen sehen GitHub und Hugging Face die üblichen Verbindungsdaten (deine IP-Adresse und den Programmnamen «StemMaker/Version»), wie bei jedem Download. Es gelten deren Datenschutzerklärungen: <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>, <a href="https://huggingface.co/privacy">Hugging Face</a>. StemMaker schickt keine Musik, keine Dateinamen und keine Gerätedaten.</p>
+    <p>Die Knöpfe für Hilfe, Ko-fi, GitHub oder den Fehlerbericht öffnen nur deinen Browser oder dein Mailprogramm, wenn du sie anklickst.</p>
+
+    <h2>Telemetrie und Dritte</h2>
+    <p>StemMaker hat keine Telemetrie, keine Auswertung, keine Werbung und kein Tracking. Andere Stellen, die deine Daten verarbeiten, gibt es nicht.</p>
+
+    <h2>Fehlerberichte</h2>
+    <p>Nichts wird automatisch gesendet. Wählst du «Fehlerbericht senden», zeigt StemMaker zuerst den ganzen Bericht. Dein Windows-Benutzername und dein Profilordner werden durch Platzhalter ersetzt. Du schickst ihn dann selbst, per E-Mail an elospeed.dev@gmail.com oder als öffentliches GitHub-Issue. Ein Bericht per E-Mail dient nur dazu, den Fehler zu beheben, und wird gelöscht, sobald er gelöst ist.</p>
+
+    <h2>Aufbewahren und Löschen</h2>
+    <ul>
+      <li>Logs: Die neusten 20 bleiben, ältere löscht StemMaker selbst.</li>
+      <li>Einstellungen, Liste und Statistik bleiben, bis du sie löschst.</li>
+      <li>Installierte Version: Beim Deinstallieren von Hand fragt das Programm, ob Einstellungen, Logs, Modelle und ffmpeg auch weg sollen.</li>
+      <li>Portable Version: den StemMaker-Ordner löschen (und %LOCALAPPDATA%\StemOnnx, falls vorhanden).</li>
+      <li>Linux-AppImage: Die Daten liegen in ~/.local/share/StemMaker-Wine.</li>
+    </ul>
+
+    <h2>Diese Webseite</h2>
+    <p>Besuche der StemMaker-Seiten werden anonym mit <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> gezählt: keine Cookies, keine persönlichen Daten, kein seitenübergreifendes Tracking. Die Seiten liegen bei GitHub Pages.</p>
+
+    <h2>Kontakt</h2>
+    <p>Fragen zum Datenschutz: elospeed.dev@gmail.com</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© Elospeed · StemMaker ist Open Source unter der <a href="https://github.com/Elospeed/StemMaker/blob/main/LICENSE">MIT-Lizenz</a> · <a href="https://elospeed.github.io/de/">Weitere Tools von Elospeed</a> · <a href="https://www.youtube.com/@elospeed">YouTube</a></div>
+    <div>Gebaut mit <a href="https://onnxruntime.ai">ONNX Runtime</a>, <a href="https://github.com/sevagh/demucs.cpp">demucs.cpp</a>, <a href="https://github.com/facebookresearch/demucs">Demucs</a> und <a href="https://ffmpeg.org">ffmpeg</a> · <a href="https://github.com/Elospeed/StemMaker/blob/main/THIRD-PARTY-NOTICES.md">Hinweise zu Drittsoftware</a></div>
+    <div>Traktor ist eine Marke von Native Instruments. StemMaker steht in keiner Verbindung zu Native Instruments.</div>
+    <div>Datenschutz: Besuche werden anonym mit <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a> gezählt (keine Cookies, keine persönlichen Daten, kein seitenübergreifendes Tracking).</div>
+  </div>
+</footer>
+
+<script data-goatcounter="https://elospeed.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
