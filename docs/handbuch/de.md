@@ -2,10 +2,10 @@
 titel: Elospeed StemMaker
 untertitel: Benutzerhandbuch
 versionstext: Version
-version: "2.5"
+version: "2.6"
 datum: November 2026
 umfang: "Musik in Traktor-Stems zerlegen, vorher reinhören und auflegen. Mit StemPlayer, StemTagger und StemPacker."
-fusszeile: "Kostenlos und quelloffen (MIT-Lizenz) · © 2026 Elospeed"
+fusszeile: "Kostenlos, Freeware · © 2026 Elospeed"
 inhalt: Inhalt
 ---
 
@@ -77,7 +77,7 @@ Das Trennen ist Rechenarbeit. Seit Version 2.0 trennt die **Turbo-Engine** je na
 | Laptop mit Intel Iris Xe (Grafikkarte) | ca. 2–3 min | – |
 | Intel i5-2500 von 2011 (nur CPU) | ca. 4–6 min | ca. 27 min |
 
-Das beste Modell (htdemucs_ft) braucht etwa dreimal so lang wie das Standard-Modell. Für grosse Mengen lohnt es sich trotzdem, die Liste über Nacht laufen zu lassen (Abschnitt [§](#sammlung)). Laptops auf Akku rechnen gebremst; StemMaker zeigt dann einen Hinweis.
+htdemucs_ft braucht etwa dreimal so lang wie das Standard-Modell, der Qualitätsmodus noch deutlich länger (siehe [§](#modelle)). Für grosse Mengen lohnt es sich trotzdem, die Liste über Nacht laufen zu lassen (Abschnitt [§](#sammlung)). Laptops auf Akku rechnen gebremst; StemMaker zeigt dann einen Hinweis.
 
 # Installieren und erster Start {#installieren}
 
@@ -85,8 +85,8 @@ Das beste Modell (htdemucs_ft) braucht etwa dreimal so lang wie das Standard-Mod
 
 Auf der Projektseite <https://elospeed.github.io/StemMaker/> und auf der GitHub-Release-Seite gibt es zwei Downloads mit demselben Programm:
 
-- **`StemMaker-2.5-Setup.exe`** (Installer): installiert StemMaker nur für deinen Windows-Benutzer, ohne Administratorrechte, mit Eintrag im Startmenü. Deinstallieren geht wie gewohnt über *Einstellungen → Apps*.
-- **`StemMaker-2.5.zip`** (portabel): irgendwohin entpacken, zum Beispiel nach `C:\Tools\StemMaker` oder auf einen USB-Stick. Es wird nichts installiert.
+- **`StemMaker-2.6-Setup.exe`** (Installer): installiert StemMaker nur für deinen Windows-Benutzer, ohne Administratorrechte, mit Eintrag im Startmenü. Deinstallieren geht wie gewohnt über *Einstellungen → Apps*.
+- **`StemMaker-2.6.zip`** (portabel): irgendwohin entpacken, zum Beispiel nach `C:\Tools\StemMaker` oder auf einen USB-Stick. Es wird nichts installiert.
 
 Gestartet wird in beiden Fällen `StemMaker.exe` (nach dem Installer über den Startmenü-Eintrag „StemMaker“).
 
@@ -96,7 +96,7 @@ Für Linux liegt auf der Release-Seite eine **AppImage**-Datei. Sie bringt alles
 
 ## Windows-Warnung beim ersten Start {#smartscreen}
 
-StemMaker ist nicht digital signiert, weil Signier-Zertifikate jedes Jahr Geld kosten. Deshalb zeigt Windows beim ersten Start ein blaues Fenster **„Der Computer wurde durch Windows geschützt“** mit Herausgeber „Unbekannt“. Das ist bei vielen kleinen Open-Source-Programmen so.
+StemMaker ist nicht digital signiert, weil Signier-Zertifikate jedes Jahr Geld kosten. Deshalb zeigt Windows beim ersten Start ein blaues Fenster **„Der Computer wurde durch Windows geschützt“** mit Herausgeber „Unbekannt“. Das ist bei vielen kleinen Gratis-Programmen so.
 
 1. Im blauen Fenster auf **Weitere Informationen** klicken.
 2. Auf **Trotzdem ausführen** klicken.
@@ -313,10 +313,13 @@ Die Wahl gilt nach einem Neustart; StemMaker fragt gleich, ob er neu starten sol
 | Modell | Qualität | Tempo | Wann nehmen |
 |---|---|---|---|
 | htdemucs (Standard) | sehr gut | schnell (mit Turbo) | fast immer |
-| htdemucs_ft | am besten | ca. 3× langsamer als htdemucs | einzelne wichtige Tracks, Gesang besonders sauber |
+| htdemucs_ft | sehr gut | ca. 3× langsamer als htdemucs | wichtige Tracks, wenn der Qualitätsmodus zu langsam ist |
+| Qualität | am besten, vor allem Gesang | nur Turbo; mit guter Grafikkarte ca. 25 s pro Minute Musik, nur CPU viel langsamer (älterer PC: über 10 min pro Minute) | einzelne wichtige Tracks |
 | hdemucs_mmi (v3) | gut | nur Klassisch | nur, wenn Turbo auf deinem PC nicht läuft |
 
 v3 kann Turbo nicht und rechnet immer klassisch. Mit Turbo ist das Standard-Modell deshalb schneller als v3 und besser.
+
+Der **Qualitätsmodus** (ab 2.6) trennt den Gesang mit einem Mel-Band-RoFormer (von KimberleyJSN, MIT) und Drums, Bass und Other mit htdemucs_ft. Er lädt beim ersten Mal zusätzlich ein Gesangsmodell (ca. 870 MB). Mit der klassischen Engine nimmt StemMaker stattdessen htdemucs_ft.
 
 Wählst du ein Modell, das noch nicht installiert ist, fragt StemMaker, ob es jetzt heruntergeladen werden soll.
 
@@ -628,7 +631,7 @@ Geraet=cpu                                   ; auto (Standard) oder cpu
 
 ## Lizenzen und Danke
 
-- StemMaker: © 2026 Elospeed, MIT-Lizenz.
+- StemMaker: © 2026 Elospeed, Freeware.
 - demucs.cpp von Sevag Hanssian (MIT); Demucs-Modelle von Meta AI Research (werden von ihrem Originalort geladen, nicht von StemMaker weiterverteilt); ONNX Runtime (MIT) und DirectML (Microsoft-Lizenz) von Microsoft für Turbo; FFmpeg (LGPL); Prinzip und Metadaten nach Stemgen von axeldelafosse (MIT).
 - Dunkles Design mit metadarkstyle von Andrey Zubarev (LGPL mit Ausnahme für das Linken), teils aus Double Commander.
 - Traktor und STEMS sind Marken von Native Instruments. StemMaker ist ein unabhängiges Projekt.

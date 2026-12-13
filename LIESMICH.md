@@ -1,6 +1,6 @@
-# Elospeed StemMaker 2.5
+# Elospeed StemMaker 2.6
 
-**by Elospeed**
+**von Elospeed**
 
 🇬🇧 **English version:** [README.md](README.md)
 
@@ -19,6 +19,7 @@ Das Prinzip ist dasselbe wie bei [Stemgen](https://github.com/axeldelafosse/stem
 - **Tags und Cover für Stem-Dateien:** `AddOns\StemTagger.exe` setzt Titel, Interpret, Album, Genre, Cover und mehr in `.stem.mp4`-Dateien, auch für viele Dateien auf einmal. Die Stems bleiben unangetastet (getestet in Traktor Pro 4 und Mixxx 2.6 Beta).
 - **Stems schon vorhanden?** `AddOns\StemPacker.exe` packt fertige Einzelspuren (Master + bis zu vier Stems, z.B. vom Produzenten oder aus einem Mehrspur-Export) zu `.stem.mp4`-Dateien, ohne KI und stapelweise.
 - **Pegel und Bass sitzen:** Leise Dateien werden ohne Limiter auf Club-Pegel angehoben, und Tiefbass, den das Modell im Melodie-Stem lässt, wandert in den Bass-Stem.
+- **Qualitätsmodus (neu in 2.6):** Gesang mit einem Mel-Band-RoFormer-Modell, Drums, Bass und Other mit htdemucs_ft: deutlich weniger Artefakte in den Spuren. Langsamer, am besten mit Grafikkarte (z. B. etwa 1,5 Minuten pro Song auf einer RTX 5060 Ti). Das Gesangsmodell (ca. 870 MB) wird beim ersten Mal geladen.
 - **Qualität:** Im direkten Vergleich mit einer Stem-Datei, die Traktor Pro 4 aus demselben Track gemacht hat, waren Drums, Kick, Gesang und Pegel praktisch gleich.
 - **Deine Musik bleibt lokal:** kein Konto, keine Cloud, keine Telemetrie, nichts, was im Hintergrund läuft.
 
@@ -43,7 +44,7 @@ Auf der [Release-Seite](https://github.com/Elospeed/StemMaker/releases/latest) g
 1. Installer ausführen oder ZIP entpacken.
 2. `StemMaker.exe` starten (nach dem Installer: Startmenü-Eintrag „StemMaker“). Zeigt Windows ein blaues Warnfenster, siehe [Windows-Warnung](#windows-warnung-der-computer-wurde-durch-windows-geschützt).
 
-**Beim ersten Start auf einem PC** zeigt ein Fenster den Haftungsausschluss und die Lizenzhinweise. Häkchen setzen und **„Einverstanden - StemMaker starten“** klicken. Das kommt einmal pro PC: Wird der StemMaker-Ordner auf einen anderen PC kopiert, fragt er dort noch einmal (kein Kopierschutz, Kopieren ist nach der MIT-Lizenz erlaubt). `AddOns\StemCLI.exe` will dieselbe Bestätigung einmal mit `--accept`. Den Text findest du jederzeit wieder unter **Info → Lizenzen**.
+**Beim ersten Start auf einem PC** zeigt ein Fenster den Haftungsausschluss und die Lizenzhinweise. Häkchen setzen und **„Einverstanden - StemMaker starten“** klicken. Das kommt einmal pro PC: Wird der StemMaker-Ordner auf einen anderen PC kopiert, fragt er dort noch einmal (kein Kopierschutz, unverändertes Weitergeben ist erlaubt). `AddOns\StemCLI.exe` will dieselbe Bestätigung einmal mit `--accept`. Den Text findest du jederzeit wieder unter **Info → Lizenzen**.
 
 Danach öffnet sich das **Prüffenster**. Es hakt der Reihe nach ab: Prozessor, ffmpeg, demucs, Modell und Temp-Ordner.
 - **Alles grün:** Nach knapp einer Sekunde geht das Hauptfenster von selbst auf.
@@ -56,7 +57,7 @@ Wählst du im Hauptfenster ein Modell, das noch nicht installiert ist (z. B. htd
 
 ## Windows-Warnung („Der Computer wurde durch Windows geschützt“)
 
-StemMaker ist nicht digital signiert. Signier-Zertifikate kosten jedes Jahr Geld, und das lohnt sich für ein kostenloses Hobby-Projekt nicht. Deshalb zeigt Windows beim ersten Start des Installers `StemMaker-<Version>-Setup.exe`, von `StemMaker.exe`, `StemCLI.exe`, `AddOns\StemPlayer.exe`, `AddOns\StemTagger.exe` oder `AddOns\StemPacker.exe` ein blaues SmartScreen-Fenster („Der Computer wurde durch Windows geschützt“, Herausgeber „Unbekannt“). Das ist bei vielen kleinen Open-Source-Programmen so.
+StemMaker ist nicht digital signiert. Signier-Zertifikate kosten jedes Jahr Geld, und das lohnt sich für ein kostenloses Hobby-Projekt nicht. Deshalb zeigt Windows beim ersten Start des Installers `StemMaker-<Version>-Setup.exe`, von `StemMaker.exe`, `StemCLI.exe`, `AddOns\StemPlayer.exe`, `AddOns\StemTagger.exe` oder `AddOns\StemPacker.exe` ein blaues SmartScreen-Fenster („Der Computer wurde durch Windows geschützt“, Herausgeber „Unbekannt“). Das ist bei vielen kleinen Gratis-Programmen so.
 
 **So startest du es trotzdem:**
 1. Im blauen Fenster auf **„Weitere Informationen“** klicken.
@@ -71,15 +72,14 @@ Windows merkt sich das, das Fenster kommt pro Programm nur einmal.
 **Download prüfen?**
 - ZIP oder exe bei [VirusTotal](https://www.virustotal.com) hochladen. Einzelne Treffer von wenig bekannten Scannern sind bei unsignierten Programmen häufig und meist Fehlalarme.
 - Wenn in den Release-Notizen eine SHA-256-Prüfsumme steht, in PowerShell vergleichen: `Get-FileHash .\StemMaker-1.7.zip` (Dateinamen anpassen).
-- Der komplette Quellcode liegt in diesem Repository. Du kannst StemMaker selbst kompilieren (siehe [Selber kompilieren](#selber-kompilieren)).
 
 ## StemMaker unterstützen
 
-StemMaker ist kostenlos und quelloffen, ohne Werbung, ohne Konto und ohne Bezahlversion, und das bleibt so. Dahinter stecke nur ich, in meiner Freizeit. Wenn dir StemMaker nützt, kannst du auf drei Arten etwas zurückgeben:
+StemMaker ist kostenlos, ohne Werbung, ohne Konto und ohne Bezahlversion, und das bleibt so. Dahinter stecke nur ich, in meiner Freizeit. Wenn dir StemMaker nützt, kannst du auf drei Arten etwas zurückgeben:
 
 - **Einen Kaffee spendieren** über [Ko-fi](https://ko-fi.com/elospeed) (auch über den Knopf „Sponsor“ oben auf dieser Seite oder im Programm über **Info → Jetzt spenden**).
 - **Dem Repository einen Stern geben** auf GitHub. Das kostet nichts und hilft anderen DJs, StemMaker zu finden.
-- **Weitersagen**, oder einen Fehler oder eine Idee in den [Discussions](https://github.com/Elospeed/StemMaker/discussions) melden.
+- **Weitersagen**, oder einen Fehler oder eine Idee im [Elospeed-Forum](https://elospeed.ch/forum) oder in den [Discussions](https://github.com/Elospeed/StemMaker/discussions) melden.
 
 Nach einem erfolgreichen Durchlauf erscheint ab und zu ein kurzes Danke. Mit „Nicht mehr fragen“ kommt es bis zur nächsten Version nicht wieder.
 
@@ -109,8 +109,6 @@ StemMaker\
   models\
     ggml-model-htdemucs-4s-f16.bin   ← wird beim ersten Start geladen
   lang\                  Sprachdateien (gettext .po)
-  src\                   kompletter Quellcode (Lazarus)
-  demucs-build\          Bauanleitung für die demucs-Programme
 ```
 
 Die demucs-Programme sind komplett statisch gelinkt; sie brauchen keine DLLs und keine Installation. StemMaker erkennt selbst, welche Befehle die CPU kann, und nimmt die schnellste passende Version: AVX2, AVX oder generic. Im Test war die AVX-Version gut 30 % schneller als generic.
@@ -183,7 +181,7 @@ Im Hauptfenster steht nur, was man pro Umwandlung ändert: Ausgabeordner, Trenn-
 
 | Einstellung | Bedeutung |
 |---|---|
-| Trenn-Modell | **htdemucs**: Standard, gute Qualität. **htdemucs_ft**: beste Qualität, ca. 4× langsamer, 4 Modelldateien. **hdemucs_mmi (v3)**: schneller, etwas schlechter. |
+| Trenn-Modell | **htdemucs**: Standard, gute Qualität. **htdemucs_ft**: bessere Qualität, ca. 4× langsamer, 4 Modelldateien. **Qualität** (nur Turbo): Gesang mit Mel-Band-RoFormer + htdemucs_ft, beste Qualität, am langsamsten, zusätzlich ca. 870 MB Download. **hdemucs_mmi (v3)**: schneller, etwas schlechter. |
 | Teile / Auto | Wie viele Teile des Songs parallel getrennt werden. **Auto** (Standard) rechnet bei jedem Start neu: so viele Teile wie der Prozessor echte Kerne hat, höchstens 4 – und nur so viele, wie der Arbeitsspeicher verkraftet (jeder Teil braucht gut 2 GB: bei 8 GB RAM also höchstens 2). Jeder Teil nutzt zusätzlich weitere Kerne, das wird automatisch verteilt. Ohne Häkchen gilt die eingestellte Zahl. |
 | Audio-Format | **AAC automatisch** (Standard): Die Stem-Datei bekommt die Bitrate der Quelle, z. B. MP3 256 → AAC 256, MP3 320 → AAC 320. Grösser bringt nichts, besser als die Quelle wird es nie. Quellen unter 192 kbit/s bekommen 192, damit beim Neu-Kodieren nichts zusätzlich verloren geht. Verlustfreie Quellen (WAV/FLAC) bekommen 320. **AAC 256**: NI-Standard, fest. **AAC 320**: fest. **ALAC**: verlustfrei, sehr gross, nur bei WAV/FLAC-Quellen sinnvoll. Im Log steht pro Datei „Quelle: mp3 320 kbit/s → Stem-Datei AAC 320 kbit/s“. |
 | Stems Name/Farbe | So erscheinen die Stems in Traktor. Standard sind dieselben Farben wie bei Stemgen, der Knopf **„Traktor-Farben“** setzt die Farben aus Traktors eigenen Stem-Dateien. Die Symbole (Trommel, Lautsprecher, Welle, Mikrofon) zeigt Traktor fest nach Platz 1–4, sie lassen sich nicht ändern. |
@@ -204,15 +202,15 @@ Für die meisten ist das nicht nötig: Das Hauptfenster kann ganze Ordner, Warte
 
 ### Testplayer (AddOns\StemPlayer.exe)
 
-Eine fertige `.stem.mp4` ohne Traktor anhören: jeden Stem stummschalten, solo hören (auch mehrere gleichzeitig) und in der Lautstärke ändern, mit Pegelanzeigen, A/B-Vergleich mit dem Originalmix und Modus „Rest“ (Original minus Summe aller Stems), der zeigt, was bei der Trennung verloren ging. Aus StemMaker startet er mit dem Knopf **StemPlayer** in der AddOn-Leiste rechts neben der Dateiliste (spielt die markierte oder zuletzt umgewandelte Datei gleich ab), per Doppelklick auf eine fertige Datei in der Liste oder per Rechtsklick und **Anhören**. Sonst Datei öffnen, aufs Fenster ziehen oder als Parameter übergeben: `AddOns\StemPlayer.exe "Track.stem.mp4"`. Er nutzt `tools\ffmpeg.exe` von StemMaker. In denselben neun Sprachen wie StemMaker. Quellcode: `src/AddOns/StemPlayer/`.
+Eine fertige `.stem.mp4` ohne Traktor anhören: jeden Stem stummschalten, solo hören (auch mehrere gleichzeitig) und in der Lautstärke ändern, mit Pegelanzeigen, A/B-Vergleich mit dem Originalmix und Modus „Rest“ (Original minus Summe aller Stems), der zeigt, was bei der Trennung verloren ging. Aus StemMaker startet er mit dem Knopf **StemPlayer** in der AddOn-Leiste rechts neben der Dateiliste (spielt die markierte oder zuletzt umgewandelte Datei gleich ab), per Doppelklick auf eine fertige Datei in der Liste oder per Rechtsklick und **Anhören**. Sonst Datei öffnen, aufs Fenster ziehen oder als Parameter übergeben: `AddOns\StemPlayer.exe "Track.stem.mp4"`. Er nutzt `tools\ffmpeg.exe` von StemMaker. In denselben neun Sprachen wie StemMaker.
 
 ### Tag-Editor (AddOns\StemTagger.exe)
 
-Titel, Interpret, Album, Genre, Jahr, Label, Kommentar und Cover in `.stem.mp4`- und MP3-Dateien setzen (das, was Traktor und Mixxx anzeigen und durchsuchen), z.B. für Stem-Dateien aus anderen Programmen, die ganz ohne Tags kommen. Einzelne Dateien oder ganze Ordner laden, mehrere Zeilen markieren und Album oder Cover für alle auf einmal setzen, ein Cover mit Strg+V einfügen oder ein Bild aufs Fenster ziehen, oder Interpret und Titel aus dem Dateinamen übernehmen. Grosse Cover werden auf Wunsch auf 1000 px verkleinert, eine Sicherungskopie `.bak` lässt sich einschalten. Neu geschrieben wird nur die Tag-Liste in der Datei: Audio, die vier Stems und Traktors eigene Daten bleiben bytegenau gleich. Aus StemMaker startet er mit dem Knopf **StemTagger** in der AddOn-Leiste (öffnet die markierten fertigen Dateien) oder per Rechtsklick auf fertige Dateien und **Tags bearbeiten...**, sonst als Parameter: `AddOns\StemTagger.exe "Track.stem.mp4"`. In MP3s bleiben Traktors Cue-Punkte, Beatgrid und Analyse erhalten. Der StemTagger hat eine eigene Projektseite und ein eigenes Repository ([Elospeed/StemTagger](https://github.com/Elospeed/StemTagger)), dort gibt es ihn auch einzeln. Neun Sprachen. Quellcode hier: `src/AddOns/StemTagger/` (Kopie aus dem StemTagger-Repository).
+Titel, Interpret, Album, Genre, Jahr, Label, Kommentar und Cover in `.stem.mp4`- und MP3-Dateien setzen (das, was Traktor und Mixxx anzeigen und durchsuchen), z.B. für Stem-Dateien aus anderen Programmen, die ganz ohne Tags kommen. Einzelne Dateien oder ganze Ordner laden, mehrere Zeilen markieren und Album oder Cover für alle auf einmal setzen, ein Cover mit Strg+V einfügen oder ein Bild aufs Fenster ziehen, oder Interpret und Titel aus dem Dateinamen übernehmen. Grosse Cover werden auf Wunsch auf 1000 px verkleinert, eine Sicherungskopie `.bak` lässt sich einschalten. Neu geschrieben wird nur die Tag-Liste in der Datei: Audio, die vier Stems und Traktors eigene Daten bleiben bytegenau gleich. Aus StemMaker startet er mit dem Knopf **StemTagger** in der AddOn-Leiste (öffnet die markierten fertigen Dateien) oder per Rechtsklick auf fertige Dateien und **Tags bearbeiten...**, sonst als Parameter: `AddOns\StemTagger.exe "Track.stem.mp4"`. In MP3s bleiben Traktors Cue-Punkte, Beatgrid und Analyse erhalten. Der StemTagger hat eine eigene Projektseite und ein eigenes Repository ([Elospeed/StemTagger](https://github.com/Elospeed/StemTagger)), dort gibt es ihn auch einzeln. Neun Sprachen.
 
 ### Stem-Packer (AddOns\StemPacker.exe)
 
-Für Songs, deren Stems schon als einzelne Dateien vorliegen: StemPacker macht aus einem Master und bis zu vier Stems pro Song eine `.stem.mp4`, ohne KI und für ganze Ordner auf einmal. Ordner aufs Fenster ziehen; übliche Benennungen wie `Song_drums` / `Song_bass` oder `_1` ... `_4` erkennt er selbst, auch wenn Master und Stems in verschiedenen Unterordnern liegen. Fehlt der Master, wird er aus den Stems gemischt. Bei ungewöhnlichen Namen legst du Ordner und Namensmuster pro Spur selbst fest. Aus StemMaker startet er mit dem Knopf **StemPacker** in der AddOn-Leiste. Er nutzt `tools\ffmpeg.exe` von StemMaker. Anleitung: `AddOns\StemPacker-User-Guide.pdf`. Der StemPacker hat eine eigene Projektseite und ein eigenes Repository ([Elospeed/StemPacker](https://github.com/Elospeed/StemPacker)). Neun Sprachen. Quellcode hier: `src/AddOns/StemPacker/` (Kopie aus dem StemPacker-Repository).
+Für Songs, deren Stems schon als einzelne Dateien vorliegen: StemPacker macht aus einem Master und bis zu vier Stems pro Song eine `.stem.mp4`, ohne KI und für ganze Ordner auf einmal. Ordner aufs Fenster ziehen; übliche Benennungen wie `Song_drums` / `Song_bass` oder `_1` ... `_4` erkennt er selbst, auch wenn Master und Stems in verschiedenen Unterordnern liegen. Fehlt der Master, wird er aus den Stems gemischt. Bei ungewöhnlichen Namen legst du Ordner und Namensmuster pro Spur selbst fest. Aus StemMaker startet er mit dem Knopf **StemPacker** in der AddOn-Leiste. Er nutzt `tools\ffmpeg.exe` von StemMaker. Anleitung: `AddOns\StemPacker-User-Guide.pdf`. Der StemPacker hat eine eigene Projektseite und ein eigenes Repository ([Elospeed/StemPacker](https://github.com/Elospeed/StemPacker)). Neun Sprachen.
 
 ## Dauer
 
@@ -269,7 +267,7 @@ Normalerweise kommen die Download-Adressen aus [`update.json`](update.json) im R
 
 ## Probleme?
 
-- **Fragen, Ideen, eigene Ergebnisse zeigen:** in den [GitHub Discussions](https://github.com/Elospeed/StemMaker/discussions) fragen. Dort kannst du Screenshots, Logs und Dateien anhängen. Mitlesen geht ohne Konto, zum Schreiben brauchst du ein GitHub-Konto. Fehler gehen auch als [Issue](https://github.com/Elospeed/StemMaker/issues).
+- **Hilfe & Forum:** Fragen, Ideen und Tipps im [Elospeed-Forum](https://elospeed.ch/forum), oder in den [GitHub Discussions](https://github.com/Elospeed/StemMaker/discussions) fragen. Dort kannst du Screenshots, Logs und Dateien anhängen. Mitlesen geht ohne Konto, zum Schreiben brauchst du ein GitHub-Konto. Fehler gehen auch als [Issue](https://github.com/Elospeed/StemMaker/issues).
 - **Download klappt nicht:** Internetverbindung, Firewall oder Proxy prüfen. Notfalls von Hand laden:
   - ffmpeg: <https://www.gyan.dev/ffmpeg/builds/> („release essentials“). `ffmpeg.exe` nach `tools\` kopieren.
   - Modelle: <https://huggingface.co/datasets/Retrobear/demucs.cpp/tree/main>. Die `.bin`-Dateien nach `models\` legen.
@@ -283,43 +281,9 @@ Beim ersten Start fragt StemMaker nach der Sprache; die Windows-Sprache ist vora
 
 Die Sprachdateien liegen im Ordner `lang\` (gettext, `.po`). Für eine neue Sprache `lang\StemMaker.pot` kopieren, z. B. nach `lang\sv.po` (Schwedisch), und mit [Poedit](https://poedit.net) übersetzen.
 
-## Selber kompilieren
-
-- **StemMaker/StemCLI:** In Lazarus (≥ 2.2, FPC 3.2) `src\StemMaker.lpi` bzw. `src\StemCLI.lpi` öffnen und F9 drücken. Es braucht keine Zusatzpakete, nur LCL und LazUtils, die bei Lazarus dabei sind. Der Code ist ausführlich auf Deutsch kommentiert:
-
-  | Unit | Aufgabe |
-  |---|---|
-  | `StemMaker.lpr` | Hauptprogramm: erst Prüffenster, dann Hauptfenster |
-  | `umain.pas/.lfm` | Hauptfenster, Dateiliste, Worker-Thread |
-  | `uinit.pas` | Startfenster mit Prüfungen und Download |
-  | `ustemjob.pas` | Umwandlung einer Datei (ffmpeg → demucs → ffmpeg → Metadaten) |
-  | `ustemmp4.pas` | schreibt die Traktor-Stem-Infos in die MP4 (reines Pascal) |
-  | `udownload.pas` | Download über WinINet + ZIP entpacken |
-  | `ulog.pas` | Log-Datei in Echtzeit, Absturz-Erkennung, Rechner-Infos |
-  | `ulogui.pas` | fängt unerwartete Fehler ab und schreibt sie ins Log |
-  | `udonate.pas` | Dankfenster nach erfolgreichen Durchläufen |
-  | `uinfo.pas` | Info-Fenster |
-  | `usettings.pas` | Fenster „Weitere Einstellungen“ (Zahnrad) |
-  | `upower.pas` | PC wach halten, Energiesparplan, Akku, Ruhezustand erkennen |
-  | `ulang.pas` | Mehrsprachigkeit: Funktion `_()` und `.po`-Dateien lesen |
-  | `ulangui.pas` | Sprachwahl beim ersten Start, Fenster übersetzen |
-  | `uqueue.pas` | Warteschlange merken, Song-Längen ermitteln, Tempo lernen |
-  | `uturbotest.pas` | Vortest-Fenster für die Turbo-Engine (CPU, Grafikkarte, Prognose) |
-  | `stemcli.lpr` | Kommandozeilen-Version |
-
-- **Sprachdateien:** `lang-tools/i18n.py` sammelt alle Texte aus dem Code (`_('...')` und `.lfm`) und erzeugt `src/lang/StemMaker.pot` sowie `src/lang/en.po` (im Release in `lang\`) aus `lang-tools/en.json`.
-- **Icon:** `art/make_icon.py` (Python + Pillow) zeichnet das Programmsymbol: vier Balken in den Stem-Farben. Ergebnis `StemMaker.ico` in `src\`, Lazarus baut es automatisch ein.
-- **Turbo-Engine:** `engines/onnx/build.sh` (Linux, mingw) baut `StemOnnx.exe` und das Paket, siehe [engines/onnx/LIESMICH.md](engines/onnx/LIESMICH.md).
-- **demucs.cpp für Windows:** `demucs-build/build_demucs_windows.sh` (Cross-Build unter Linux/WSL mit mingw-w64). Der Patch ändert nur 3 Dinge: `.string()` für Windows-Pfade, wählbare CPU-Architektur statt `-march=native`, und die Tests werden nicht mitgebaut.
-
-## Entwicklung
-
-- [Changelog](CHANGELOG.md): was erledigt ist, pro Version
-- [Entwicklungslog](docs/ENTWICKLUNGSLOG.md): aufgetretene Probleme und ihre Lösungen
-
 ## Lizenzen / Credits
 
-- StemMaker: © 2026 Elospeed, MIT-Lizenz (siehe `LICENSE`).
+- StemMaker: © 2026 Elospeed, Freeware (siehe `LICENSE`). Quelltext bis Version 2.5: MIT-Lizenz (Tag v2.5).
 - [demucs.cpp](https://github.com/sevagh/demucs.cpp) von Sevag Hanssian (MIT) – die Trennprogramme in `tools\`.
 - [ONNX Runtime](https://onnxruntime.ai) (MIT) und DirectML (Microsoft-Lizenz) von Microsoft – die Turbo-Engine in `tools\onnx\`. Die Telemetrie von ONNX Runtime ist abgeschaltet.
 - Die [Demucs](https://github.com/facebookresearch/demucs)-Modelle stammen von Alexandre Défossez u. a. / Meta AI. Sie werden von ihrem Originalort geladen und von StemMaker nicht weiterverteilt – siehe Lizenzhinweis in `THIRD-PARTY-NOTICES.md`.

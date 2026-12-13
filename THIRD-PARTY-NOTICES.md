@@ -1,6 +1,8 @@
 # Third-party components and credits
 
-Elospeed StemMaker is © 2026 Elospeed and released under the MIT License (see `LICENSE`).
+Elospeed StemMaker is © 2026 Elospeed and released as freeware (see `LICENSE`).
+Source code up to version 2.5 remains available under the MIT License (tag v2.5).
+The add-ons StemTagger and StemPacker (folder `AddOns`) are open source under the MIT License (repositories Elospeed/StemTagger and Elospeed/StemPacker).
 It builds on the work of the people and projects listed below. Thank you!
 
 *Deutsch: Diese Datei listet alle fremden Bestandteile, ihre Autoren und Lizenzen auf.*
@@ -50,6 +52,12 @@ It builds on the work of the people and projects listed below. Thank you!
 - Converted to the ggml format for demucs.cpp and hosted at **Hugging Face: Retrobear/demucs.cpp** – https://huggingface.co/datasets/Retrobear/demucs.cpp (marked MIT there).
 - **Note on licensing:** The Demucs code is MIT. For the trained weights, the original author has in the past described them as provided for research purposes (they were trained with the MUSDB18 dataset, which is licensed for non-commercial use). The Hugging Face listing now shows MIT; the question is open at https://huggingface.co/adefossez/HTDemucs/discussions/1. For this reason StemMaker **does not redistribute the models** – it downloads them from their original location – and StemMaker is free, non-commercial software.
 - MUSDB18: Z. Rafii, A. Liutkus, F.-R. Stöter, S. I. Mimilakis, R. Bittner, *The MUSDB18 corpus for music separation*, 2017.
+
+### Vocal model for the quality mode (`models\MelBandRoformer.ckpt`, from StemMaker 2.6)
+- **Mel-Band-RoFormer vocal model** by **KimberleyJSN** – https://huggingface.co/KimberleyJSN/melbandroformer – License: **MIT**.
+- Downloaded only when the quality mode is selected, from its original location, checked with a fixed SHA-256 checksum. Not redistributed with StemMaker.
+- The network structure next to StemOnnx (`tools\onnx\kim-geruest.onnx`, no trained weights) was exported from the model code in **Music-Source-Separation-Training** by **Roman Solovyev (ZFTurbo)** – https://github.com/ZFTurbo/Music-Source-Separation-Training (MIT), which builds on **BS-RoFormer / Mel-Band-RoFormer** by **Phil Wang (lucidrains)** – https://github.com/lucidrains/BS-RoFormer (MIT).
+  - J.-C. Wang, W.-T. Lu, M. Won, *Mel-Band RoFormer for Music Source Separation*, ISMIR 2023 LBD.
 
 ---
 
