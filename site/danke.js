@@ -6,7 +6,7 @@
    das AppImage (wird von Hand hochgeladen) dort liegt. */
 (function () {
   var VERSION = '2.6';
-  var VERSION_APPIMAGE = '2.5';
+  var VERSION_APPIMAGE = '2.6';
   function Url(art) {
     var v = art === 'appimage' ? VERSION_APPIMAGE : VERSION;
     var name = { setup: 'StemMaker-' + v + '-Setup.exe', zip: 'StemMaker-' + v + '.zip',
