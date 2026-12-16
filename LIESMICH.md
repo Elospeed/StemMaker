@@ -41,6 +41,8 @@ Auf der [Release-Seite](https://github.com/Elospeed/StemMaker/releases/latest) g
 
 **Linux (Beta):** Seit 2.3 enthält das Release auch `StemMaker-<Version>-x86_64.AppImage`, dasselbe Programm mit eingebautem Wine. Ausführbar machen und starten; Turbo rechnet dort nur auf dem Prozessor. Mehr auf der [Projektseite](https://elospeed.github.io/StemMaker/de/#linux).
 
+**winget:** `winget install Elospeed.StemMaker` installiert die Setup-Version über die Kommandozeile (die SmartScreen-Warnung kommt trotzdem, siehe unten).
+
 1. Installer ausführen oder ZIP entpacken.
 2. `StemMaker.exe` starten (nach dem Installer: Startmenü-Eintrag „StemMaker“). Zeigt Windows ein blaues Warnfenster, siehe [Windows-Warnung](#windows-warnung-der-computer-wurde-durch-windows-geschützt).
 
