@@ -295,7 +295,7 @@ html.appimage .nur-win, html.zip .nur-setup { display: none; }
 .soon-note {
   display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; padding: 6px 14px;
   border: 1px solid rgba(86, 180, 233, .55); border-radius: 999px; background: rgba(86, 180, 233, .08);
-  color: #d6ecfa; font-size: 15px; line-height: 1.4;
+  color: #d6ecfa; font-size: 15px; line-height: 1.4; max-width: 760px;
 }
 .soon-note svg { flex: none; width: 15px; height: 15px; }
 .soon-note strong { color: #fff; }
